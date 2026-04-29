@@ -254,9 +254,6 @@ async fn run_rtc_livekit_join(client: Client) -> anyhow::Result<RtcLiveKitRuntim
     let static_livekit_token = optional_env("LIVEKIT_TOKEN");
     let prepared_e2ee = prepare_per_participant_e2ee(
         &room,
-        bool_env("PER_PARTICIPANT_FORCE_BACKUP_DOWNLOAD"),
-        retry_attempts_from_env("PER_PARTICIPANT_KEY_RETRIES", 0),
-        Duration::from_secs(1),
         retry_seconds_from_env("PER_PARTICIPANT_KEY_RESEND_SECS", 0),
     )
     .await?;
@@ -397,16 +394,6 @@ fn required_env(name: &str) -> anyhow::Result<String> {
 
 fn optional_env(name: &str) -> Option<String> {
     env::var(name).ok().filter(|value| !value.trim().is_empty())
-}
-
-fn bool_env(name: &str) -> bool {
-    optional_env(name).is_some_and(|value| {
-        matches!(value.to_ascii_lowercase().as_str(), "1" | "true" | "yes" | "on")
-    })
-}
-
-fn retry_attempts_from_env(name: &str, default: usize) -> usize {
-    optional_env(name).and_then(|value| value.parse::<usize>().ok()).unwrap_or(default)
 }
 
 fn retry_seconds_from_env(name: &str, default: u64) -> u64 {

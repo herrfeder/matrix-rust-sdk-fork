@@ -137,13 +137,10 @@ pub fn spawn_periodic_e2ee_key_resend(
 /// Build, seed, and wire all per-participant E2EE runtime helpers for a room.
 pub async fn prepare_per_participant_e2ee(
     room: &Room,
-    force_backup_download: bool,
-    retries: usize,
-    retry_delay: Duration,
     periodic_resend_secs: u64,
 ) -> Result<PreparedPerParticipantE2ee, PerParticipantE2eeError> {
     let context =
-        build_per_participant_e2ee(room, force_backup_download, retries, retry_delay).await?;
+        build_per_participant_e2ee(room).await?;
     seed_local_participant_key(&room.client(), context.as_ref());
 
     let providers = build_per_participant_providers(room, context.clone());
@@ -179,9 +176,6 @@ pub enum PerParticipantE2eeError {
 /// Build the initial per-participant E2EE context for a Matrix room.
 pub async fn build_per_participant_e2ee(
     room: &Room,
-    _force_backup_download: bool,
-    _retries: usize,
-    _retry_delay: Duration,
 ) -> Result<Option<PerParticipantE2eeContext>, PerParticipantE2eeError> {
     let mut key_provider_options = KeyProviderOptions::default();
     key_provider_options.ratchet_window_size = 10;
