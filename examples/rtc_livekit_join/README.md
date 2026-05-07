@@ -17,6 +17,13 @@ for your device before the LiveKit room driver will connect.
    call memberships and disconnects when they disappear.
 7. With active connection to LiveKit Room the local Camera will be feeded into Element Call via V4L2
 
+## What is working and what not?
+
+- [x] Usage of Linux based Video Sources with V4L2 (also working with Embedded Linux Distros)
+- [ ] Usage of Video Sources from other OSes
+- [ ] Usage of Microphones
+- [ ] Increase of Ratchet Index on Group Membership Change
+
 ## Usage
 
 Configuration of the example happens with this environment variables:
